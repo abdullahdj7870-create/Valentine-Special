@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Be My Valentine ❤️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(180deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.phone-frame{
+    width:100%;
+    max-width:390px;
+    height:100vh;
+    max-height:800px;
+    background:white;
+    border-radius:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+h1{
+    font-size:24px;
+    margin-bottom:40px;
+    color:#ff2e63;
+}
+
+button{
+    border:none;
+    border-radius:50px;
+    padding:14px 30px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff2e63;
+    color:white;
+    margin-bottom:20px;
+}
+
+#no{
+    background:#222;
+    color:white;
+    position:absolute;
+}
+
+.message{
+    margin-top:30px;
+    font-size:20px;
+    color:#ff2e63;
+    display:none;
+    animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0.5); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+}
+
+.tease{
+    position:absolute;
+    font-size:14px;
+    font-weight:bold;
+    color:#ff2e63;
+    animation:fade 1.5s forwards;
+}
+
+@keyframes fade{
+    0%{opacity:1;}
+    100%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone-frame">
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+
+    <div class="message" id="msg">
+        YAAAYYYY!!! 💕 You just made my heart the happiest ever 🥰💘
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+let yesSize = 18;
+
+const teaseTexts = [
+    "Are you sure? 🥺",
+    "Think again 😏",
+    "Nope 😆",
+    "Say yes already 💕",
+    "You can't catch me! 😜"
+];
+
+function moveButton(){
+    const frame = document.querySelector(".phone-frame");
+    const maxX = frame.clientWidth - noBtn.offsetWidth - 20;
+    const maxY = frame.clientHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    showTease(randomX, randomY);
+
+    yesSize += 6;
+    yesBtn.style.fontSize = yesSize + "px";
+}
+
+function showTease(x,y){
+    const tease = document.createElement("div");
+    tease.className = "tease";
+    tease.innerText = teaseTexts[Math.floor(Math.random()*teaseTexts.length)];
+    tease.style.left = x + "px";
+    tease.style.top = (y - 25) + "px";
+    document.querySelector(".phone-frame").appendChild(tease);
+
+    setTimeout(() => tease.remove(),1500);
+}
+
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+yesBtn.addEventListener("click", function(){
+    msg.style.display = "block";
+});
+</script>
+
+</body>
+</html>
